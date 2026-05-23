@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Reach Out — The Unfinished Mirror{% endblock %}
+
+{% block description %}Questions, collaborations, or just to say hello. The mirror is always open.{% endblock %}
+
+{% block og_title %}Reach Out | The Unfinished Mirror{% endblock %}
+
+{% block og_description %}Send a message to Gwora O. Brian. The mirror listens.{% endblock %}
+
+{% block content %}
+<section class="contact-page">
+    <div class="contact-container">
+        
+        <!-- Header with personality -->
+        <div class="contact-header">
+            <span class="contact-emoji">🪞</span>
+            <h1 class="contact-title">The mirror listens</h1>
+            <p class="contact-subtitle">
+                Got a thought? A question? A story that doesn't have an ending yet?<br>
+                Or just want to say hello because the internet feels less lonely that way?
+            </p>
+            <p class="contact-invite">
+                I read every message. Slowly, sometimes. But I read them.
+            </p>
+        </div>
+
+        <!-- Success Message -->
+        {% if success %}
+        <div class="contact-success">
+            <div class="success-icon">✨</div>
+            <p class="success-title">Message received</p>
+            <p class="success-message">Thank you for reaching out. I'll respond as soon as the light hits the glass.</p>
+            <a href="/" class="success-btn">Return home →</a>
+        </div>
+        {% else %}
+
+        <!-- Form with personality -->
+        <form method="POST" class="contact-form">
+            <div class="form-group">
+                <label for="name" class="form-label">
+                    <span class="label-icon">👤</span>
+                    What should I call you?
+                </label>
+                <input type="text" id="name" name="name" class="form-input" 
+                       placeholder="e.g., A fellow mirror-gazer" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">
+                    <span class="label-icon">✉️</span>
+                    Your email (so I can write back)
+                </label>
+                <input type="email" id="email" name="email" class="form-input" 
+                       placeholder="you@somewhere.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message" class="form-label">
+                    <span class="label-icon">💭</span>
+                    What's on your mind?
+                </label>
+                <textarea id="message" name="message" rows="6" class="form-textarea" 
+                          placeholder="Tell me about the piece that landed. Or ask me something. Or just say hello. The mirror doesn't judge." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <span class="btn-text">Send into the mirror</span>
+                <span class="btn-arrow">→</span>
+            </button>
+            
+            <p class="form-note">
+                No pressure. No spam. Just a real person at the other end of this form.
+            </p>
+        </form>
+        {% endif %}
+        
+        <!-- Little quote at the bottom -->
+        <div class="contact-quote">
+            <p>“The mirror doesn't flatter. It reflects. And sometimes, it reflects back someone who was waiting to be seen.”</p>
+            <span>— BOA</span>
+        </div>
+        
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}Unfinished Mirror , Reflections on the broken and the beautiful{% endblock %}</title>
+    <meta name="description" content="{% block description %}Raw, honest essays about getting nervous when happy, being a first born, losing faith and finding it again. No advice. Just company.{% endblock %}">
+    <meta name="keywords" content="personal essays, self-reflection, mental health writing, first born struggles, faith and doubt, honest writing">
+    <meta name="author" content="Agwora O. Brian">
+    
+    <!-- Open Graph (Social Media) -->
+    <meta property="og:title" content="{% block og_title %}Unfinished Mirror{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Reflections on the broken and the beautiful. Raw essays from someone still figuring it out.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/mirror-preview.jpg', _external=True) }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Unfinished Mirror{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Raw essays from someone still figuring it out.{% endblock %}">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/mirror-preview.jpg', _external=True) }}">
+    
+    <!-- Analytics Block -->
+    {% block analytics %}{% endblock %}
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+        <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/favicon.png') }}">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-inner">
+                <a href="/" class="logo"><span style="color: #222; font-weight: 700;">THE Unfinished</span><span style="color: #4a9b9b; font-weight: 700;">Mirror</span></a>
+                <div class="nav-links">
+                    <a href="/" class="nav-link">JOURNAL</a>
+                    <a href="/about" class="nav-link">ABOUT</a>
+                    <a href="/contact" class="nav-link">CONTACT</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <!-- Support Mini Section -->
+                <div class="footer-support">
+                    <p class="footer-support-text">Support the Mirror <a href="https://ko-fi.com/brianagwora" target="_blank">Ko-fi</a> · <a href="https://paypal.me/YOUR_USERNAME" target="_blank">PayPal</a></p>
+                </div>
+                
+                <p class="footer-text">© 2025 Unfinished Mirror, Reflections on the broken and the beautiful</p>
+                <p class="footer-made">Made with ☕ and code</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Add fade-in effect on page load
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

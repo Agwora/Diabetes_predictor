@@ -1,0 +1,31 @@
+.env
+# Analytics data (contains IP addresses - sensitive!)
+analytics.json
+
+
+
+
+# User comments
+comments.json
+
+# Contact messages
+messages.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables (if you add any)
+.env
+
+# Local database files
+*.db
+*.sqlite
+
+# IDE folders
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

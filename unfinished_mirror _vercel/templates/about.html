@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}About — Gwora O. Brian & The Unfinished Mirror{% endblock %}
+
+{% block description %}Gwora O. Brian writes at the intersection of brokenness and beauty. The Unfinished Mirror is a collection of raw essays about fear, faith, failure, and being human.{% endblock %}
+
+{% block og_title %}About | The Unfinished Mirror{% endblock %}
+
+{% block og_description %}Writer. Graduate. First born. Recovering people pleaser. Someone who gets nervous when things are going well. Welcome to the mirror.{% endblock %}
+
+{% block content %}
+<section class="about-container">
+    
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/profile.JPG') }}" alt="Gwora O. Brian — writer and creator of The Unfinished Mirror Sessions" class="about-photo" onerror="this.src='https://ui-avatars.com/api/?background=4a9b9b&color=fff&name=G.O.B'">
+        </div>
+        <div class="about-header">
+            <h1 class="about-title">Agwora O. Brian</h1>
+            <p class="about-tagline">Writing at the intersection of brokenness and beauty. Finding meaning in the shards.</p>
+        </div>
+    </div>
+
+    <!-- Bio Section -->
+    <div class="about-bio">
+        <p class="about-intro">
+            I started The Unfinished Mirror because I couldn't sleep. My brain kept replaying everything I'd done wrong, 
+            everything I was afraid of, everything I wished someone had told me earlier. So I started telling myself. 
+            Out loud. On the page.
+        </p>
+        
+        <p>
+            These essays are the conversations I didn't know I was having until I wrote them down. Not the polished self. 
+            The other one. The one who gets nervous when things are going well. Who lies awake replaying conversations 
+            from three years ago. Who wonders if she's doing any of this right.
+        </p>
+        
+        <p>
+            I'm a graduate navigating the space between done with school and not yet where I want to be. Like many of you, 
+            I'm waiting, wondering, hoping for a door to open. But waiting, I've learned, doesn't have to be passive. 
+            It can be a desk. A page. A mirror.
+        </p>
+        
+        <p>
+            This collection is what came out of that waiting.
+        </p>
+    </div>
+
+    <!-- Two Paths Explanation -->
+    <div class="about-paths">
+        <h2 class="section-title">Why two mirrors?</h2>
+        <div class="paths-grid">
+            <div class="path-box inside">
+                <span class="path-icon">🪞</span>
+                <h3>Inside the Mirror</h3>
+                <p>Deep, introspective reflections. Personal essays about the self, memory, and the quiet conversations we have with our own reflection.</p>
+                <p class="path-note">For when you need to feel seen.</p>
+            </div>
+            <div class="path-box through">
+                <span class="path-icon">🔍</span>
+                <h3>Through the Glass</h3>
+                <p>The world outside my head is just as strange as the world inside it. Observations, arguments, and cultural criticism.</p>
+                <p class="path-note">For when you're curious about the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Philosophy Section -->
+    <div class="about-philosophy">
+        <h2 class="section-title">What this is (and isn't)</h2>
+        <div class="philosophy-grid">
+            <div class="philosophy-item">
+                <h3>✓ What this is</h3>
+                <ul>
+                    <li>Raw, honest writing from someone still figuring it out</li>
+                    <li>A place to say "me too"</li>
+                    <li>Company for late nights and quiet mornings</li>
+                    <li>Permission to be unfinished</li>
+                </ul>
+            </div>
+            <div class="philosophy-item">
+                <h3>✗ What this isn't</h3>
+                <ul>
+                    <li>Professional advice or therapy</li>
+                    <li>A five-step plan to happiness</li>
+                    <li>Toxic positivity or performative wisdom</li>
+                    <li>Someone who has it all figured out</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Section -->
+    <div class="about-quote">
+        <blockquote>
+            "The mirror doesn't flatter. It reflects. You're not alone in here."
+        </blockquote>
+    </div>
+
+    <!-- Connect Section -->
+    <div class="about-connect">
+        <h2 class="section-title">Connect</h2>
+        <p>If something here meant something to you, I'd love to hear about it.</p>
+        <div class="connect-links">
+            <a href="{{ url_for('contact') }}" class="connect-btn">Send a message →</a>
+            <a href="https://ko-fi.com/brianagwora" target="_blank" rel="noopener noreferrer" class="connect-btn kofi">☕ Buy me a coffee</a>
+        </div>
+        <div class="social-links">
+            <p class="social-note">More ways to find the mirror:</p>
+            <a href="https://github.com/agwora" target="_blank" class="social-link">GitHub</a> •
+            <a href="https://agwora.github.io/My-Portfolio/" target="_blank" class="social-link">Portfolio</a> •
+            <span class="social-email">brayoombati046@gmail.com</span>
+        </div>
+    </div>
+
+    <!-- Closing -->
+    <div class="about-closing">
+        <p class="closing-line">Glad you're here. The mirror was waiting.</p>
+        <p class="closing-signature">— BOA</p>
+    </div>
+
+</section>
+{% endblock %}

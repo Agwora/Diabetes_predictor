@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — The Unfinished Mirror{% endblock %}
+
+{% block description %}{{ article.excerpt | default(article.content|striptags|truncate(160)) }}{% endblock %}
+
+{% block og_title %}{{ article.title }} | The Unfinished Mirror{% endblock %}
+
+{% block og_description %}{{ article.excerpt | default(article.content|striptags|truncate(200)) }}{% endblock %}
+
+{% block twitter_title %}{{ article.title }}{% endblock %}
+
+{% block twitter_description %}{{ article.excerpt | default(article.content|striptags|truncate(200)) }}{% endblock %}
+
+{% block content %}
+<article class="article-container">
+    
+    <!-- Article Header -->
+    <header class="article-header">
+    <div class="article-meta">
+        {% if article.path == 'inside' %}
+        <span class="article-category-badge inside-badge">Inside the Mirror</span>
+        {% else %}
+        <span class="article-category-badge through-badge">Through the Glass</span>
+        {% endif %}
+        <span class="article-date">{{ article.date }}</span>
+        <span class="article-author">-> {{ article.author }}</span>
+    </div>
+    <h1 class="article-title">{{ article.title }}</h1>
+        {% if article.subtitle %}
+        <p class="article-subtitle">{{ article.subtitle }}</p>
+        {% endif %}
+    </header>
+
+    <!-- Featured Image (if exists) -->
+    {% if article.featured_image %}
+    <img src="{{ url_for('static', filename='images/' + article.featured_image) }}" alt="{{ article.title }} — The Unfinished Mirror" class="article-featured-image">
+    {% endif %}
+
+    <!-- Article Content -->
+    <div class="article-content">
+        {{ article.content|safe }}
+    </div>
+
+    <!-- Author Bio Section -->
+    <div class="author-bio">
+        <div class="author-avatar">
+            <img src="{{ url_for('static', filename='images/profile.JPG') }}" alt="Gwora O. Brian — author of The Unfinished Mirror Sessions" class="author-image" onerror="this.src='https://ui-avatars.com/api/?background=4a9b9b&color=fff&name=A.O.B'">
+        </div>
+        <div class="author-info">
+            <h4 class="author-name">{{ article.author }}</h4>
+            <p class="author-description">
+Writing at the intersection of brokenness and beauty.
+Finding meaning in the shards.
+Collecting stories that don't have endings yet.
+Believing the most honest things are said in the margins.
+Pouring coffee into the cracks and calling it art.
+Glad you're here. The mirror was waiting.</p>
+        </div>
+        <!-- Coffee button commented out — uncomment when Ko-fi is ready -->
+        <!-- <a href="https://ko-fi.com/brianagwora" class="coffee-btn" style="margin-left: auto; flex-shrink: 0;">☕</a> -->
+    </div>
+
+    <!-- Navigation Back to Articles -->
+    <div class="article-navigation">
+        <a href="/" class="back-to-journal">
+            <span class="back-arrow">←</span>
+            Return to Journal
+        </a>
+    </div>
+
+        <!-- Support Section -->
+    <section class="support-section">
+        <div class="support-container">
+            <h3 class="support-title">☕ Support the Mirror</h3>
+            <p class="support-text">
+                If these pieces mean something, buy me a coffee or share with someone who needs it. Both mean the world.</p>
+            <div class="support-buttons">
+                <a href="https://ko-fi.com/brianagwora" target="_blank" rel="noopener noreferrer" class="support-btn kofi">
+                    <span>☕</span> Ko-fi
+                </a>
+                <a href="https://paypal.me/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" class="support-btn paypal">
+                    <span>💛</span> PayPal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comments Section -->
+    <section class="comments-section">
+        <h3 class="comments-title">Reflections from readers</h3>
+        
+        <div class="comments-list">
+            {% for comment in comments %}
+            <div class="comment">
+                <div class="comment-header">
+                    <span class="comment-user">{{ comment.user_id }}</span>
+                    <span class="comment-date">{{ comment.date }}</span>
+                </div>
+                <p class="comment-text">{{ comment.comment }}</p>
+            </div>
+            {% else %}
+            <p class="no-comments">No reflections yet. Be the first to leave a comment.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Comment Form -->
+        <form method="POST" action="/comment/{{ article.slug }}" class="comment-form">
+            <h4 class="form-title">Leave a comment</h4>
+            <p class="form-note">You are commenting as <strong>{{ user_id }}</strong></p>
+            <textarea name="comment" rows="4" class="comment-input" placeholder="Share your thoughts..." required></textarea>
+            <button type="submit" class="submit-btn">Post Reflection</button>
+        </form>
+    </section>
+</article>
+{% endblock %}

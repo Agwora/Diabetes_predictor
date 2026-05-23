@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Disallow admin if you have one
+Disallow: /analytics
+
+#Hide JSON data files (optional, they're not linked anyway)
+Disallow: /analytics.json
+Disallow: /comments.json
+
+# Sitemap location
+Sitemap: https://unfinished_mirrors.onrender.com/sitemap.xml

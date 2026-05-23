@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard — The Unfinished Mirror{% endblock %}
+
+{% block description %}Visitor analytics, page views, and traffic insights for The Unfinished Mirror Sessions.{% endblock %}
+
+{% block og_title %}Analytics | The Unfinished Mirror{% endblock %}
+
+{% block content %}
+<div class="analytics-container">
+    <div class="analytics-header">
+        <h1>📊 Visitor Analytics</h1>
+        <p class="analytics-subtitle">What gets measured gets mirrored</p>
+        <div class="analytics-buttons">
+            <a href="/export-analytics?password=brayo2884" class="analytics-btn export">📥 Export CSV</a>
+            <a href="/clear-analytics?password=brayo2884" class="analytics-btn clear" onclick="return confirm('⚠️ Delete all analytics data? This cannot be undone.')">🗑️ Clear All</a>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.total_visits }}</div>
+            <div class="stat-label">Total Visits</div>
+            <div class="stat-trend">lifetime</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.unique_visitors }}</div>
+            <div class="stat-label">Unique Visitors</div>
+            <div class="stat-trend">by IP address</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.today_visits }}</div>
+            <div class="stat-label">Today</div>
+            <div class="stat-trend">{{ stats.today_visits|default(0) }} new visit(s)</div>
+        </div>
+        {% if stats.avg_daily is defined %}
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.avg_daily }}</div>
+            <div class="stat-label">Avg Daily (7 days)</div>
+            <div class="stat-trend">per day</div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Last 7 Days Chart -->
+    <div class="chart-card">
+        <h3>📈 Last 7 Days</h3>
+        {% if stats.last_7_days %}
+        <div class="chart-bars">
+            {% for day in stats.last_7_days %}
+            <div class="bar-wrapper">
+                {% set max_count = stats.last_7_days[0].count if stats.last_7_days else 1 %}
+                {% set height = (day.count / max_count * 150) if max_count > 0 and max_count != day.count else 150 if day.count == max_count and max_count > 0 else 0 %}
+                {% if height < 10 and day.count > 0 %}{% set height = 10 %}{% endif %}
+                <div class="bar" style="height: {{ height }}px;"></div>
+                <div class="bar-label">{{ day.date[5:] }}</div>
+                <div class="bar-count">{{ day.count }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No data for last 7 days</p>
+        {% endif %}
+    </div>
+    
+    <!-- Two Columns -->
+    <div class="analytics-two-columns">
+        <!-- Top Pages -->
+        <div class="analytics-card">
+            <h3>📄 Top Pages</h3>
+            {% if stats.top_pages %}
+            <table class="analytics-table">
+                <thead>
+                    <tr>
+                        <th>Page</th>
+                        <th class="text-right">Views</th>
+                        <th class="text-right">% of total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for page in stats.top_pages %}
+                    <tr>
+                        <td class="page-name">
+                            {% if page.page == '/' %}
+                            🏠 Homepage
+                            {% elif page.page == '/about' %}
+                            👤 About
+                            {% elif page.page == '/contact' %}
+                            ✉️ Contact
+                            {% elif page.page.startswith('/article/') %}
+                            📝 {{ page.page.replace('/article/', '').replace('-', ' ').title() }}
+                            {% else %}
+                            📄 {{ page.page }}
+                            {% endif %}
+                        </td>
+                        <td class="text-right">{{ page.views }}</td>
+                        <td class="text-right">
+                            {% if stats.total_visits > 0 %}
+                            {{ (page.views / stats.total_visits * 100)|round(1) }}%
+                            {% else %}
+                            0%
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="no-data">No page data yet</p>
+            {% endif %}
+        </div>
+        
+        <!-- Recent Visitors -->
+        <div class="analytics-card">
+            <h3>🕐 Recent Activity</h3>
+            {% if stats.recent %}
+            <div class="recent-list">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Page</th>
+                            <th>Referrer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for visit in stats.recent[:15] %}
+                        <tr>
+                            <td class="time-col">{{ visit.timestamp[11:16] }}</td>
+                            <td class="page-col">
+                                {% if visit.page == '/' %}
+                                🏠 Home
+                                {% elif visit.page == '/about' %}
+                                👤 About
+                                {% elif visit.page == '/contact' %}
+                                ✉️ Contact
+                                {% elif visit.page.startswith('/article/') %}
+                                📝 {{ visit.page.replace('/article/', '')[:30] }}
+                                {% else %}
+                                {{ visit.page[:30] }}
+                                {% endif %}
+                            </td>
+                            <td class="referrer-col">
+                                {% if 'google' in visit.referrer.lower() %}
+                                🔍 Google
+                                {% elif 'twitter' in visit.referrer.lower() or 'x.com' in visit.referrer.lower() %}
+                                🐦 Twitter/X
+                                {% elif 'facebook' in visit.referrer.lower() %}
+                                📘 Facebook
+                                {% elif 'reddit' in visit.referrer.lower() %}
+                                🤖 Reddit
+                                {% elif 'direct' in visit.referrer or visit.referrer == '' %}
+                                🔗 Direct
+                                {% else %}
+                                {{ visit.referrer[:30] }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="no-data">No recent visits yet</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Referrer Stats (New) -->
+    <div class="analytics-card referrer-stats">
+        <h3>🌐 Where Readers Come From</h3>
+        {% if stats.referrer_stats %}
+        <div class="referrer-grid">
+            {% for ref in stats.referrer_stats[:5] %}
+            <div class="referrer-item">
+                <span class="referrer-name">
+                    {% if 'google' in ref.name.lower() %}
+                    🔍 Google
+                    {% elif 'twitter' in ref.name.lower() or 'x.com' in ref.name.lower() %}
+                    🐦 Twitter/X
+                    {% elif 'facebook' in ref.name.lower() %}
+                    📘 Facebook
+                    {% elif 'reddit' in ref.name.lower() %}
+                    🤖 Reddit
+                    {% elif 'direct' in ref.name.lower() or ref.name == 'Direct' %}
+                    🔗 Direct
+                    {% else %}
+                    {{ ref.name }}
+                    {% endif %}
+                </span>
+                <span class="referrer-count">{{ ref.count }} visits</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No referrer data yet</p>
+        {% endif %}
+    </div>
+    
+    <div class="analytics-footer">
+        <p>🔐 Access URL: <code>/analytics?password=brayo2884</code></p>
+        <p>📁 Data stored in <code>analytics.json</code></p>
+        <p class="footer-note">Data refreshes with each visit. Last 7 days chart scales automatically.</p>
+    </div>
+</div>
+{% endblock %}

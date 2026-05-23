@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Unfinished Mirror — Home{% endblock %}
+
+{% block description %}Raw, honest essays about getting nervous when happy, being a first born, losing faith and finding it again. No advice. Just company.{% endblock %}
+
+{% block og_title %}Unfinished Mirror — Reflections on the Broken and Beautiful{% endblock %}
+
+{% block og_description %}I get nervous when I'm happy. First born struggles. Faith lost and found. Essays that sit with you in the dark.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section with Mirror Slide Animation -->
+<section class="hero" style="background-image: url('{{ url_for('static', filename='images/oceanic.png') }}'); background-size: cover; background-position: center; background-attachment: fixed; position: relative;">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4);"></div>
+    <div style="position: relative; z-index: 1;">
+        <h1 class="hero-title"><span style="color: #edf5f4;">Unfinished</span><br><span style="color: #1063d1;">Mirror</span></h1>
+        <p class="hero-subtitle" id="rotating-quote" style="color: #e0e0e0; font-size: 3.5rem;">Reflections on the broken and the beautiful</p>
+    </div>
+</section>
+
+<!-- Featured Quote -->
+<section class="featured-quote">
+    <blockquote class="quote">
+        it's still being pieced together. JUST WAIT AND SEE
+    </blockquote>
+</section>
+
+<!-- Two Paths Introduction -->
+<section class="paths-intro">
+    <div class="paths-container">
+        <div class="path-card inside-path">
+            <h3 class="path-title" >Inside the Mirror</h3>
+            <p class="path-description" style="font-family: 'Lora', serif;">
+The conversations I didn't know I was having until I wrote them down.
+
+Not the polished self. The other one. The one who gets nervous when things are going well. Who lies awake replaying conversations from three years ago. Who wonders if they're doing any of this right.
+
+This is not advice. I don't have a five-step plan. I'm here to say me too, to hold the mirror up to my own face so that maybe, when you look, you see something familiar.
+
+The mirror doesn't flatter. It reflects.
+
+You're not alone in here.
+</p>
+            <span class="path-count">{{ articles|selectattr("path", "equalto", "inside")|list|length }} reflections</span>
+        </div>
+        <div class="path-card through-path">
+            <h3 class="path-title">Through the Glass</h3>
+            <p class="path-description" style="font-family: 'Lora', serif;">
+The world outside my head is just as strange as the world inside it.
+
+These are the things I've noticed while looking out. The patterns. The absurdities. The moments that would be easy to miss.
+
+This is not reporting. This is wondering out loud.
+
+The glass is clear. The world is weird.
+
+Come look with me.
+</p>
+            <span class="path-count">{{ articles|selectattr("path", "equalto", "through")|list|length }} reflections</span>
+        </div>
+    </div>
+</section>
+
+<!-- Two Column Articles -->
+<section class="two-columns">
+    <div class="column">
+        <h2 class="column-title">Inside the Mirror</h2>
+        <div class="column-articles">
+            {% for article in articles if article.path == 'inside' %}
+            <article class="mini-card">
+                <a href="/article/{{ article.slug }}" class="mini-card-link">
+                    {% if article.image %}
+                    <div class="mini-card-image" style="background-image: url('{{ url_for('static', filename='images/' + article.image) }}');"></div>
+                    {% else %}
+                    <div class="mini-card-image-placeholder">🪞</div>
+                    {% endif %}
+                    <div class="mini-card-content">
+                        <span class="mini-card-date">{{ article.date }}</span>
+                        <h4 class="mini-card-title">{{ article.title }}</h4>
+                        <p class="mini-card-excerpt">{{ article.content|striptags|truncate(80) }}</p>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="column">
+        <h2 class="column-title">Through the Glass</h2>
+        <div class="column-articles">
+            {% for article in articles if article.path == 'through' %}
+            <article class="mini-card">
+                <a href="/article/{{ article.slug }}" class="mini-card-link">
+                    {% if article.image %}
+                    <div class="mini-card-image" style="background-image: url('{{ url_for('static', filename='images/' + article.image) }}');"></div>
+                    {% else %}
+                    <div class="mini-card-image-placeholder">🪟</div>
+                    {% endif %}
+                    <div class="mini-card-content">
+                        <span class="mini-card-date">{{ article.date }}</span>
+                        <h4 class="mini-card-title">{{ article.title }}</h4>
+                        <p class="mini-card-excerpt">{{ article.content|striptags|truncate(80) }}</p>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- About Preview Section (New) -->
+<section class="about-preview">
+    <div class="about-preview-content">
+        <h2>Behind the Mirror</h2>
+        <p>Agwora O. Brian writes at the intersection of brokenness and beauty. A graduate waiting for doors to open. A first born recovering from people pleasing. Someone who gets nervous when things are going well.</p>
+        <a href="/about" class="about-preview-btn">Read the full story →</a>
+    </div>
+</section>
+
+<script>
+    // Array of quotes to shuffle through
+    const quotes = [
+        "Reflections on the broken and the beautiful",
+        "The mirror doesn't lie -—- it waits",
+        "Look closer. The truth is in the cracks",
+        "Every shard tells a story",
+        "Between reflection and reality",
+        "What do you see when no one's watching?",
+        "The unfinished is the most honest",
+        "Glass holds memories. So do we",
+        "Sometimes the clearest view is through broken glass",
+        "Your reflection is not your destination -—- it's your beginning"
+    ];
+    
+    let quoteIndex = 0;
+    const quoteElement = document.getElementById('rotating-quote');
+    
+    function rotateQuote() {
+        quoteElement.style.opacity = '0';
+        quoteElement.style.transform = 'translateY(10px)';
+        quoteElement.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        
+        setTimeout(() => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            quoteElement.textContent = quotes[quoteIndex];
+            quoteElement.style.opacity = '1';
+            quoteElement.style.transform = 'translateY(0)';
+        }, 500);
+    }
+    
+    setInterval(rotateQuote, 4000);
+</script>
+{% endblock %}

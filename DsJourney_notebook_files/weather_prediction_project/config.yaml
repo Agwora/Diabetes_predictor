@@ -1,0 +1,63 @@
+# Configuration file for weather prediction project
+
+data:
+  raw_path: "data/raw/weatherAUS.csv"
+  processed_path: "data/processed/weather_clean.csv"
+  missing_threshold: 0.4
+  test_size: 0.2
+  validation_size: 0.2
+  random_state: 42
+  sample_size: null  # Set to int for testing, null for full data
+
+features:
+  create_polynomial: true
+  polynomial_degree: 2
+  create_interactions: true
+  create_temporal: true
+  create_rolling: true
+  rolling_windows: [3, 7, 14]
+  log_transform_cols:
+    - Rainfall
+    - WindGustSpeed
+  polynomial_cols:
+    - Temp3pm
+    - Humidity3pm
+    - Pressure3pm
+
+preprocessing:
+  numeric_strategy: "standard"  # 'standard' or 'minmax'
+  impute_strategy: "median"
+  handle_unknown: "ignore"
+
+model:
+  type: "xgboost"  # 'xgboost', 'random_forest', or 'lightgbm'
+  tune_hyperparams: true
+  n_trials: 30
+  cv_folds: 5
+  early_stopping_rounds: 20
+
+training:
+  handle_imbalance: "smote"  # 'smote', 'weighted', or 'none'
+  batch_size: null
+  max_epochs: null
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+  save_plots: true
+  plot_format: "png"
+  plot_dpi: 300
+
+mlops:
+  track_experiments: false
+  mlflow_tracking_uri: null
+  model_registry: "models/"
+  save_preprocessor: true
+
+logging:
+  level: "INFO"
+  file: "logs/pipeline.log"
